@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://vizsim.de/projekte.html">
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
-  <link rel="apple-touch-icon" href="assets/portrait.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vizsim.de/projekte.html">
@@ -124,7 +124,7 @@
     }
 
     .intro {
-      margin-bottom: clamp(3rem, 8vw, 5.5rem);
+      margin-bottom: 1.8rem;
       max-width: 40rem;
     }
 
@@ -160,19 +160,59 @@
       color: var(--muted);
     }
 
-    .projects {
-      display: grid;
-      gap: clamp(3.5rem, 9vw, 6.5rem);
+    /* Sprungmarken zu den Themen */
+    .topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: clamp(3rem, 7vw, 4.5rem);
+      font-family: "Fraunces", serif;
+      font-size: 1rem;
     }
 
-    .project {
+    .topics a[hidden] { display: none; }
+
+    .topic {
+      scroll-margin-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      padding-top: 1.1rem;
+    }
+
+    .topic:not(:last-child) {
+      margin-bottom: clamp(4rem, 9vw, 6.5rem);
+    }
+
+    .topic[hidden] { display: none; }
+
+    h2 {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+      margin-bottom: clamp(1.5rem, 3.5vw, 2.4rem);
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(2.6rem, 5vw, 3.75rem) clamp(1.5rem, 4vw, 3.5rem);
+    }
+
+    .project { scroll-margin-top: 1.5rem; }
+
+    /* Erstes Projekt eines Themas: groß, Bild neben dem Text */
+    .project.is-lead {
+      grid-column: 1 / -1;
       display: grid;
       grid-template-columns: 1.05fr 1fr;
       gap: clamp(1.5rem, 4vw, 3.5rem);
       align-items: center;
     }
 
-    .project:nth-child(even) .project-media { order: 2; }
+    .topic:nth-of-type(even) .is-lead .project-media { order: 2; }
 
     .project-media {
       aspect-ratio: 16 / 10;
@@ -180,19 +220,45 @@
       border: 1px solid var(--rule);
       box-shadow: var(--shadow);
       background-color: var(--surface);
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      overflow: hidden;
     }
 
-    .project-media.contain {
-      background-size: contain;
+    .project-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
-    h2 {
+    .project:not(.is-lead) .project-media {
+      border-radius: 1.1rem;
+      margin-bottom: 1.3rem;
+    }
+
+    /* Bleibt am Ende ein Projekt allein in der Zeile, nutzt es die ganze Breite */
+    @media (min-width: 761px) {
+      .project:last-child:nth-child(even) {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(1.5rem, 4vw, 3.5rem);
+        align-items: center;
+      }
+
+      .project:last-child:nth-child(even) .project-media { margin-bottom: 0; }
+    }
+
+    h3 {
       position: relative;
       font-family: "Fraunces", serif;
       font-weight: 500;
+      font-size: 1.5rem;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.6rem;
+    }
+
+    .is-lead h3 {
       font-size: clamp(1.7rem, 3.5vw, 2.4rem);
       line-height: 1.05;
       letter-spacing: -0.02em;
@@ -240,6 +306,13 @@
       max-width: 40ch;
     }
 
+    .project:not(.is-lead) .project-body p {
+      font-size: 1.06rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      max-width: 54ch;
+    }
+
     .tags {
       list-style: none;
       display: flex;
@@ -284,6 +357,7 @@
 
     /* Filterleiste */
     .filterbar {
+      scroll-margin-top: 1.5rem;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
@@ -314,14 +388,16 @@
       border-color: var(--accent);
     }
 
-    .project[hidden] { display: none; }
+    .project[hidden] { display: none !important; }
 
-    .project-links {
+    .project-links,
+    .project:not(.is-lead) .project-body .project-links {
       display: flex;
       flex-wrap: wrap;
       gap: 0.55rem;
       font-family: "Fraunces", serif;
       font-size: 0.95rem;
+      margin-bottom: 0;
     }
 
     footer {
@@ -349,24 +425,63 @@
 
     @media (max-width: 760px) {
       .projects {
-        gap: clamp(2.5rem, 8vw, 3.5rem);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.6rem;
       }
 
-      .project {
-        grid-template-columns: 1fr;
+      .project.is-lead {
+        grid-template-columns: minmax(0, 1fr);
         gap: 1.1rem;
       }
 
-      .project:nth-child(even) .project-media { order: 0; }
+      .topic:nth-of-type(even) .is-lead .project-media { order: 0; }
 
-      .project-media {
-        aspect-ratio: 16 / 10;
+      /* Weitere Projekte: kleines Bild neben dem Titel, Text darunter */
+      .project:not(.is-lead) {
+        display: grid;
+        grid-template-columns: 7rem minmax(0, 1fr);
+        gap: 0.85rem 1rem;
+        align-items: center;
+      }
+
+      .project:not(.is-lead) .project-body { display: contents; }
+
+      .project:not(.is-lead) .project-media {
+        border-radius: 0.75rem;
+        box-shadow: none;
+        margin-bottom: 0;
+      }
+
+      .project:not(.is-lead) h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0;
+        padding-right: 1.5rem;
+      }
+
+      .project:not(.is-lead) .anchor {
+        right: 0;
+        margin-right: 0;
+      }
+
+      .project:not(.is-lead) .project-body p,
+      .project:not(.is-lead) .tags {
+        grid-column: 1 / -1;
+        margin-bottom: 0;
+      }
+
+      .project:not(.is-lead) .project-body p { line-height: 1.5; }
+
+      .project:not(.is-lead) .tags { gap: 0.35rem; }
+
+      .project:not(.is-lead) .tags li {
+        font-size: 0.78rem;
+        padding: 0.12rem 0.6rem;
       }
 
       /* Schlichter Trenner zwischen den Projekten (nur mobil) */
       .project:not(:first-child) {
         border-top: 1px solid var(--rule);
-        padding-top: clamp(2.5rem, 8vw, 3.5rem);
+        padding-top: 1.6rem;
       }
 
       .project.is-first-visible {
@@ -374,12 +489,17 @@
         padding-top: 0;
       }
     }
+
+    /* Sehr schmale Handys: Platz für lange Titel */
+    @media (max-width: 350px) {
+      .project:not(.is-lead) { grid-template-columns: 5rem minmax(0, 1fr); }
+    }
   </style>
 </head>
 
 <body>
   <div class="wrap">
-    <nav class="topbar">
+    <nav class="topbar" aria-label="Zur Startseite">
       <a class="back" href="/">← home</a>
     </nav>
 
@@ -390,359 +510,711 @@
       </p>
     </header>
 
-    <main class="projects">
+    <nav class="topics" aria-label="Themen">
+      <a href="#unfaelle-tempo">Unfälle &amp; Tempo</a>
+      <a href="#verkehrsmengen">Verkehrsmengen</a>
+      <a href="#rad-osm">Rad &amp; OSM</a>
+      <a href="#mapillary">Mapillary</a>
+      <a href="#routing-matsim">Routing &amp; MATSim</a>
+      <a href="#ausserdem">Außerdem</a>
+    </nav>
 
-      <article class="project" id="unfallkarte">
-        <div class="project-media" role="img" aria-label="Vorschau: Unfallkarte"
-             style="background-image: url('assets/projects/unfallkarte.jpg'), linear-gradient(135deg, #f4ede1, #e7d6c4);"></div>
-        <div class="project-body">
-          <h2>Unfallkarte</h2>
-          <p>
-            Eine interaktive Karte von polizeilich erfassten Verkehrsunfällen in Deutschland,
-            auf Basis der Daten des Statistischen Bundesamts — filterbar nach Jahr, Beteiligten
-            und Schwere, erkundbar bis hinunter auf die einzelne Straße.
-          </p>
-          <ul class="tags">
-            <li>Unfalldaten</li>
-            <li>Destatis</li>
-            <li>Analyse</li>
-          </ul>
-          <p class="project-links">
-            <a href="https://github.com/vizsim/unfallkarte" target="_blank" rel="noopener noreferrer">Code</a>
-            <a href="https://vizsim.de/unfallkarte/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
-          </p>
-        </div>
-      </article>
+    <main>
 
-      <article class="project" id="svz">
-        <div class="project-media" role="img" aria-label="Vorschau: Verkehrsmengenkarte (SVZ)"
-             style="background-image: url('assets/projects/svz.jpg'), linear-gradient(135deg, #f1ebde, #ddd1bd);"></div>
-        <div class="project-body">
-          <h2>Verkehrsmengenkarte</h2>
-          <p>
-            Deutschlandweite Karte der Verkehrsmengen (DTV): sammelt die Daten der
-            Straßenverkehrszählung aus den heterogenen Quellen der Bundesländer — WFS, OGC API,
-            Excel und mehr —, bringt sie in ein kanonisches Schema und tilet sie zu PMTiles.
-            Aktuell 11 Länder plus BASt-Backbone in einem MapLibre-Viewer.
-          </p>
-          <ul class="tags">
-            <li>DTV</li>
-            <li>Offene Daten</li>
-            <li>PMTiles</li>
-            <li>MapLibre</li>
-            <li>Pipeline</li>
-          </ul>
-          <p class="project-links">
-            <a href="https://github.com/vizsim/svz" target="_blank" rel="noopener noreferrer">Code</a>
-            <a href="https://vizsim.de/svz/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
-          </p>
-        </div>
-      </article>
+      <!-- Neues Projekt: <article class="project"> kopieren und in das passende Thema setzen.
+           Bild: assets/projects/<name>.webp, 960 × 600 px. Das erste Projekt eines Themas
+           bekommt zusätzlich die Klasse is-lead und erscheint groß. -->
 
-      <article class="project" id="radinfra-3d">
-        <div class="project-media" role="img" aria-label="Vorschau: Radinfra-3D"
-             style="background-image: url('assets/projects/radinfra-3d.jpg'), linear-gradient(135deg, #f3ead9, #e3d3c9);"></div>
-        <div class="project-body">
-          <h2>Radinfra-3D</h2>
-          <p>
-            OSM-Radinfrastruktur als 3D-druckbare Karte: erzeugt ein Bambu-Studio-Projekt
-            (<code>.3mf</code>), in dem jede Führungsform — vom separaten Radweg bis zur
-            Fahrradstraße — schon die richtige Filamentfarbe hat. Läuft komplett im Browser
-            (Pyodide) oder als CLI.
-          </p>
-          <ul class="tags">
-            <li>OSM</li>
-            <li>Radverkehr</li>
-            <li>3D-Druck</li>
-            <li>Python</li>
-            <li>Pyodide</li>
-          </ul>
-          <p class="project-links">
-            <a href="https://github.com/vizsim/radinfra-3d" target="_blank" rel="noopener noreferrer">Code</a>
-            <a href="https://vizsim.de/radinfra-3d/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
-          </p>
-        </div>
-      </article>
+      <section class="topic" id="unfaelle-tempo" aria-labelledby="unfaelle-tempo-titel">
+        <h2 id="unfaelle-tempo-titel">Unfälle &amp; Tempo</h2>
+        <div class="projects">
 
-      <article class="project" id="gradients2osm">
-        <div class="project-media" role="img" aria-label="Vorschau: gradients2osm"
-             style="background-image: url('assets/projects/gradients2osm.jpg'), linear-gradient(135deg, #f1ebde, #ddd1bd);"></div>
-        <div class="project-body">
-          <h2>gradients2osm</h2>
-          <p>
-            Berechnet Steigungen und Höhenmeter für OpenStreetMap-Wege aus digitalen
-            Höhenmodellen — die Datengrundlage für ein Routing, das Anstiege ernst nimmt.
-            Streaming-Verarbeitung mit pyosmium und rasterio.
-          </p>
-          <ul class="tags">
-            <li>Python</li>
-            <li>rasterio</li>
-            <li>OSM</li>
-            <li>Höhendaten</li>
-          </ul>
-          <p class="project-links">
-            <a href="https://github.com/vizsim/gradients2osm" target="_blank" rel="noopener noreferrer">Code</a>
-            <a href="https://vizsim.de/gradients2osm/viz/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
-          </p>
-        </div>
-      </article>
+          <article class="project is-lead" id="unfallkarte">
+            <div class="project-media">
+              <img src="assets/projects/unfallkarte.webp" alt="Vorschau: Unfallkarte" width="960" height="600" fetchpriority="high">
+            </div>
+            <div class="project-body">
+              <h3>Unfallkarte</h3>
+              <p>
+                Eine interaktive Karte von polizeilich erfassten Verkehrsunfällen in Deutschland,
+                auf Basis der Daten des Statistischen Bundesamts — filterbar nach Jahr, Beteiligten
+                und Schwere, erkundbar bis hinunter auf die einzelne Straße.
+              </p>
+              <ul class="tags">
+                <li>Unfalldaten</li>
+                <li>Destatis</li>
+                <li>Analyse</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim/unfallkarte" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim.de/unfallkarte/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
 
-      <article class="project" id="pseudo-luftbild">
-        <div class="project-media contain" role="img" aria-label="Vorschau: Pseudo-Luftbild — orthorektifiziertes Fahrbahn-Mosaik"
-             style="background-image: url('assets/projects/pseudo-luftbild.jpg');"></div>
-        <div class="project-body">
-          <h2>Pseudo-Luftbild</h2>
-          <p>
-            Verwandelt Mapillary-Straßenbilder in orthorektifizierte „Luftbilder" der Fahrbahn.
-            Aus Structure-from-Motion-Rekonstruktionen entstehen georeferenzierte Mosaike, die
-            Markierungen, Radwege und Beläge genauer als echte Luftbilder zeigen können.
-          </p>
-          <ul class="tags">
-            <li>Python</li>
-            <li>OpenSfM</li>
-            <li>Mapillary</li>
-          </ul>
-          <p class="project-links">
-            <a href="https://github.com/vizsim/pseudo-luftbild" target="_blank" rel="noopener noreferrer">Code</a>
-          </p>
-        </div>
-      </article>
+          <article class="project" id="tempokarte">
+            <div class="project-media">
+              <img src="assets/projects/tempokarte.webp" alt="Vorschau: Tempokarte" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Tempokarte</h3>
+              <p>
+                Wie schnell wird in Deutschland wirklich gefahren? Gemessene Geschwindigkeiten an
+                Zählstellen der Autobahnen, getrennt nach Fahrtrichtung: mittleres Tempo, Anteil
+                über dem Limit und V85. Nur Messwerte, keine Modelle.
+              </p>
+              <ul class="tags">
+                <li>Tempo</li>
+                <li>Analyse</li>
+                <li>MapLibre</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim-lab/tempokarte" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim-lab.github.io/tempokarte/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
 
-      <article class="project" id="missing-mapillary">
-        <div class="project-media" role="img" aria-label="Vorschau: Missing Mapillary Routing"
-             style="background-image: url('assets/projects/missing-mapillary.jpg'), linear-gradient(135deg, #f3ead9, #e3d3c9);"></div>
-        <div class="project-body">
-          <h2>Missing Mapillary Router</h2>
-          <p>
-            Ein Router auf GraphHopper-Basis, der gezielt Straßen ohne Mapillary-Abdeckung
-            findet und ansteuert — damit sich Lücken in der Street-Level-Abdeckung
-            systematisch schließen lassen.
-          </p>
-          <ul class="tags">
-            <li>OSM</li>
-            <li>GraphHopper</li>
-            <li>Mapillary</li>
-          </ul>
-          <p class="project-links">
-            <a href="https://github.com/vizsim/missing_mapillary_gh-routing" target="_blank" rel="noopener noreferrer">Code</a>
-            <a href="https://vizsim.de/missing_mapillary_gh-routing/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
-          </p>
-        </div>
-      </article>
+          <article class="project" id="geschwindigkeitskontrollen">
+            <div class="project-media">
+              <img src="assets/projects/geschwindigkeitskontrollen.webp" alt="Vorschau: Geschwindigkeitskontrollen" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Geschwindigkeits&shy;kontrollen</h3>
+              <p>
+                Wo wurde wie oft kontrolliert, und wie viele waren zu schnell? Kontrollen aus
+                Berlin, Köln, Bonn, Aachen und kleineren Gemeinden, jede an ihrer Messstelle. Dazu
+                die Datenlage in weiteren Städten und Kreisen.
+              </p>
+              <ul class="tags">
+                <li>Tempo</li>
+                <li>Berlin</li>
+                <li>MapLibre</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim-lab/geschwindigkeitskontrollen" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim-lab.github.io/geschwindigkeitskontrollen/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
 
-      <article class="project" id="miso">
-        <div class="project-media" role="img" aria-label="Vorschau: Miso — Isochronen"
-             style="background-image: url('assets/projects/miso.jpg'), linear-gradient(135deg, #f4ede1, #e7d6c4);"></div>
-        <div class="project-body">
-          <h2>Miso</h2>
-          <p>
-            Web-App zur Berechnung und Darstellung von Isochronen — also Flächen, die in
-            einer bestimmten Zeit erreichbar sind. Straße über GraphHopper, ÖPNV (approximiert)
-            über Transitous, POIs über Overpass; Export als GeoJSON.
-          </p>
-          <ul class="tags">
-            <li>Isochronen</li>
-            <li>MapLibre</li>
-            <li>GraphHopper</li>
-            <li>ÖPNV</li>
-            <li>OSM</li>
-          </ul>
-          <p class="project-links">
-            <a href="https://github.com/vizsim/miso" target="_blank" rel="noopener noreferrer">Code</a>
-            <a href="https://vizsim.de/miso/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
-          </p>
-        </div>
-      </article>
+          <article class="project" id="maxspeed-history">
+            <div class="project-media">
+              <img src="assets/projects/maxspeed-history.webp" alt="Vorschau: maxspeed history" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>maxspeed history</h3>
+              <p>
+                Wie sich die Tempolimits in OpenStreetMap verändert haben: jede Straße in Berlin
+                nach ihrem Limit gefärbt, mit einer Zeitleiste für jedes Quartal seit 2014 und
+                Zahlen für Bezirke und Ortsteile.
+              </p>
+              <ul class="tags">
+                <li>Tempo</li>
+                <li>OSM</li>
+                <li>Zeitverlauf</li>
+                <li>Berlin</li>
+                <li>MapLibre</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim-lab/maxspeed-history" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim-lab.github.io/maxspeed-history/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
 
-      <article class="project" id="routing-bulk">
-        <div class="project-media" role="img" aria-label="Vorschau: Bulk-Router"
-             style="background-image: url('assets/projects/routing-bulk.jpg'), linear-gradient(135deg, #f1ebde, #ddd1bd);"></div>
-        <div class="project-body">
-          <h2>Bulk-Router</h2>
-          <p>
-            Routet von vielen — zufällig erzeugten — Startpunkten zu einem Ziel und stellt das
-            Ergebnis aggregiert und farbcodiert dar (viridis/plasma). Anwendungsbeispiel:
-            Schulwegmodellierung, viele Wohnorte zu einer Schule. GraphHopper-API, Export als GeoJSON.
-          </p>
-          <ul class="tags">
-            <li>Routing</li>
-            <li>GraphHopper</li>
-            <li>MapLibre</li>
-            <li>OSM</li>
-            <li>Visualisierung</li>
-          </ul>
-          <p class="project-links">
-            <a href="https://github.com/vizsim/routing_bulk" target="_blank" rel="noopener noreferrer">Code</a>
-            <a href="https://vizsim.de/routing_bulk/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
-          </p>
-        </div>
-      </article>
+          <article class="project" id="wer-ist-zustaendig">
+            <div class="project-media">
+              <img src="assets/projects/wer-ist-zustaendig.webp" alt="Vorschau: Wer ist zuständig?" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Wer ist zuständig?</h3>
+              <p>
+                Welche Straßenverkehrsbehörde entscheidet an einer Straße über Schilder und
+                Tempolimits? Auskunft für jede Gemeinde in Deutschland, jeweils mit Quelle und der
+                Angabe, wie sicher sie ist. Testversion, kein Rechtsrat.
+              </p>
+              <ul class="tags">
+                <li>Tempo</li>
+                <li>Behörden</li>
+                <li>MapLibre</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim/wer-ist-zustaendig" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim.de/wer-ist-zustaendig/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
 
-      <article class="project" id="mapillary-coverage">
-        <div class="project-media" role="img" aria-label="Vorschau: Mapillary Coverage Pipeline"
-             style="background-image: url('assets/projects/mapillary-coverage.jpg'), linear-gradient(135deg, #f3ead9, #e3d3c9);"></div>
-        <div class="project-body">
-          <h2>Mapillary Coverage</h2>
-          <p>
-            CLI-Pipeline, die deutschlandweit ermittelt, welche Straßen Mapillary-Abdeckung haben
-            (Pano oder Regulär) — mit rollierendem 30-Monats-Cutoff, 10-Meter-Puffer und einer
-            Schwelle von mindestens 60 % Abdeckung.
-          </p>
-          <ul class="tags">
-            <li>Python</li>
-            <li>Mapillary</li>
-            <li>OSM</li>
-            <li>Pipeline</li>
-          </ul>
-          <p class="project-links">
-            <a href="https://github.com/vizsim/mapillary_coverage" target="_blank" rel="noopener noreferrer">Code</a>
-          </p>
-        </div>
-      </article>
+          <article class="project" id="unfallorte">
+            <div class="project-media">
+              <img src="assets/projects/unfallorte.webp" alt="Vorschau: Datensatz Unfallorte" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Unfallorte als Datensatz</h3>
+              <p>
+                Alle Unfälle mit Personenschaden aus dem Unfallatlas von 2016 bis 2025 in einer
+                GeoParquet-Datei: zusammengeführt, vereinheitlicht und räumlich sortiert. So lässt
+                sich ein Gebiet direkt aus dem Netz abfragen, ohne alles herunterzuladen.
+              </p>
+              <ul class="tags">
+                <li>Unfalldaten</li>
+                <li>Offene Daten</li>
+                <li>GeoParquet</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://data.vizsim.de/unfallorte/" target="_blank" rel="noopener noreferrer">Daten und Anleitung</a>
+              </p>
+            </div>
+          </article>
 
-      <article class="project" id="mapillary-coverage-analysis">
-        <div class="project-media" role="img" aria-label="Vorschau: Mapillary Coverage Analysis"
-             style="background-image: url('assets/projects/mapillary-coverage-analysis.jpg'), linear-gradient(135deg, #f4ede1, #e7d6c4);"></div>
-        <div class="project-body">
-          <h2>Mapillary Coverage Analysis</h2>
-          <p>
-            Interaktive Karte zur Mapillary-Abdeckung auf Hauptstraßen in Deutschland: je nach Zoom
-            Bundesländer, Landkreise oder Gemeinden, dazu Segmente mit Pano-, Regulär- oder fehlender
-            Abdeckung sowie erkannte Verkehrszeichen. Python-Preprocessing mit MapLibre-Viewer.
-          </p>
-          <ul class="tags">
-            <li>Mapillary</li>
-            <li>MapLibre</li>
-            <li>OSM</li>
-            <li>Analyse</li>
-            <li>Verkehrszeichen</li>
-          </ul>
-          <p class="project-links">
-            <a href="https://github.com/vizsim/mapillary_coverage_analysis" target="_blank" rel="noopener noreferrer">Code</a>
-            <a href="https://vizsim.de/mapillary_coverage_analysis/viz/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
-          </p>
         </div>
-      </article>
+      </section>
 
-      <article class="project" id="mapillary-trafficsigns">
-        <div class="project-media" role="img" aria-label="Vorschau: Mapillary Trafficsigns"
-             style="background-image: url('assets/projects/mapillary-trafficsigns.jpg'), linear-gradient(135deg, #f1ebde, #ddd1bd);"></div>
-        <div class="project-body">
-          <h2>Mapillary Trafficsigns</h2>
-          <p>
-            Download und Verarbeitung von Verkehrszeichen-Detektionen und Fahrbahnmarkierungen aus
-            Mapillary (Deutschland) — als Grundlage für OSM-Mapping, etwa fehlende Radwege oder
-            Querungen. Wird regelmäßig aktualisiert.
-          </p>
-          <ul class="tags">
-            <li>Python</li>
-            <li>Mapillary</li>
-            <li>Verkehrszeichen</li>
-            <li>OSM</li>
-          </ul>
-          <p class="project-links">
-            <a href="https://github.com/vizsim/mapillary_trafficsigns" target="_blank" rel="noopener noreferrer">Code</a>
-          </p>
-        </div>
-      </article>
+      <section class="topic" id="verkehrsmengen" aria-labelledby="verkehrsmengen-titel">
+        <h2 id="verkehrsmengen-titel">Verkehrsmengen</h2>
+        <div class="projects">
 
-      <article class="project" id="osm-trafficsigns">
-        <div class="project-media" role="img" aria-label="Vorschau: OSM Trafficsigns"
-             style="background-image: url('assets/projects/osm-trafficsigns.jpg'), linear-gradient(135deg, #f3ead9, #e3d3c9);"></div>
-        <div class="project-body">
-          <h2>OSM Trafficsigns</h2>
-          <p>
-            Pure-Python-Reimplementierung von SupaplexOSM/traffic_sign_processing: extrahiert
-            Standorte und Richtungen von Verkehrszeichen aus .osm.pbf (pyosmium, GeoPandas) nach
-            GeoParquet — dazu ein MapLibre-Viewer und ein QGIS-Style.
-          </p>
-          <ul class="tags">
-            <li>Python</li>
-            <li>OSM</li>
-            <li>Verkehrszeichen</li>
-            <li>pyosmium</li>
-            <li>MapLibre</li>
-            <li>QGIS</li>
-          </ul>
-          <p class="project-links">
-            <a href="https://github.com/vizsim/osm_trafficsigns" target="_blank" rel="noopener noreferrer">Code</a>
-            <a href="https://vizsim.de/osm_trafficsigns/viz/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
-          </p>
-        </div>
-      </article>
+          <article class="project is-lead" id="zaehlkarte">
+            <div class="project-media">
+              <img src="assets/projects/zaehlkarte.webp" alt="Vorschau: Zählkarte" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Zählkarte</h3>
+              <p>
+                Städte zählen ständig Verkehr, doch die Ergebnisse liegen meist in Schubladen. Die
+                Zählkarte sammelt, was offen ist oder auf Anfrage herausgegeben wurde: Kfz, Rad und
+                Fuß je Stunde und Tag, an Kreuzungen und an fest eingebauten Zählern.
+              </p>
+              <ul class="tags">
+                <li>Zählungen</li>
+                <li>DTV</li>
+                <li>Offene Daten</li>
+                <li>MapLibre</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim-lab/zaehlkarte" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim-lab.github.io/zaehlkarte/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
 
-      <article class="project" id="nettobreite">
-        <div class="project-media" role="img" aria-label="Vorschau: Nettobreite"
-             style="background-image: url('assets/projects/nettobreite.jpg'), linear-gradient(135deg, #f4ede1, #e7d6c4);"></div>
-        <div class="project-body">
-          <h2>Nettobreite</h2>
-          <p>
-            Visualisierung der Straßennettobreite aus OSM-Daten zusammen mit dem Cycling Quality
-            Index: Überholbreite für den Radverkehr, faktische Überholverbote und QA für OSM-Tags
-            wie <code>width</code> und <code>parking</code>. PMTiles plus MapLibre.
-          </p>
-          <ul class="tags">
-            <li>OSM</li>
-            <li>MapLibre</li>
-            <li>Radverkehr</li>
-            <li>CQI</li>
-            <li>Nettobreite</li>
-          </ul>
-          <p class="project-links">
-            <a href="https://github.com/vizsim/nettobreite" target="_blank" rel="noopener noreferrer">Code</a>
-            <a href="https://vizsim.de/nettobreite/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
-          </p>
-        </div>
-      </article>
+          <article class="project" id="svz">
+            <div class="project-media">
+              <img src="assets/projects/svz.webp" alt="Vorschau: Verkehrsmengenkarte (SVZ)" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Verkehrsmengen&shy;karte</h3>
+              <p>
+                Deutschlandweite Karte der Verkehrsmengen (DTV): sammelt die Daten der
+                Straßenverkehrszählung aus den heterogenen Quellen der Bundesländer — WFS, OGC API,
+                Excel und mehr —, bringt sie in ein kanonisches Schema und tilet sie zu PMTiles.
+                Aktuell 11 Länder plus BASt-Backbone in einem MapLibre-Viewer.
+              </p>
+              <ul class="tags">
+                <li>DTV</li>
+                <li>Offene Daten</li>
+                <li>PMTiles</li>
+                <li>MapLibre</li>
+                <li>Pipeline</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim/svz" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim.de/svz/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
 
-      <article class="project" id="osm-hashtag-analyse">
-        <div class="project-media" role="img" aria-label="Vorschau: OSM Hashtag-Analyse"
-             style="background-image: url('assets/projects/osm-hashtag-analyse.jpg'), linear-gradient(135deg, #f1ebde, #ddd1bd);"></div>
-        <div class="project-body">
-          <h2>OSM Hashtag-Analyse</h2>
-          <p>
-            Interaktive Analyse, wie sich OSM-Radinfrastruktur durch Edits mit dem Hashtag
-            <code>#missing-cw_mapillary-signs</code> entwickelt hat — was neu entstand und was nur
-            präzisiert wurde. Gekoppeltes Sankey-Diagramm und MapLibre-Karte; Datenbasis ist die
-            ohsome-planet Full-History.
-          </p>
-          <ul class="tags">
-            <li>OSM</li>
-            <li>Mapillary</li>
-            <li>Radverkehr</li>
-            <li>Changesets</li>
-            <li>ohsome</li>
-            <li>MapLibre</li>
-            <li>Analyse</li>
-          </ul>
-          <p class="project-links">
-            <a href="https://github.com/vizsim/osm_hashtag_analyse" target="_blank" rel="noopener noreferrer">Code</a>
-            <a href="https://vizsim.de/osm_hashtag_analyse/analysen/cw_miss/viz/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
-          </p>
-        </div>
-      </article>
+          <article class="project" id="schulwege">
+            <div class="project-media">
+              <img src="assets/projects/schulwege.webp" alt="Vorschau: Schulwege aus Berliner Verkehrszählungen" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Schulwege aus Verkehrs&shy;zählungen</h3>
+              <p>
+                Wo sind in Berlin zu Schulzeiten viele Kinder und Jugendliche zu Fuß unterwegs?
+                Grundlage sind Fußgängerzählungen der Verkehrsverwaltung von 1984 bis 2025, das
+                Kriterium ist einstellbar. Ein Umschalter zeigt, wie sich der Radverkehr seit 1983
+                verändert hat.
+              </p>
+              <ul class="tags">
+                <li>Zählungen</li>
+                <li>Berlin</li>
+                <li>Radverkehr</li>
+                <li>MapLibre</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim/berlin-traffic-counts_schulwege" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim.de/berlin-traffic-counts_schulwege/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
 
-      <article class="project" id="drehbuch">
-        <div class="project-media" role="img" aria-label="Vorschau: drehbuch — Schwindel- und Migränetagebuch"
-             style="background-image: url('assets/projects/drehbuch.jpg'), linear-gradient(135deg, #f4ede1, #e7d6c4);"></div>
-        <div class="project-body">
-          <h2>drehbuch</h2>
-          <p>
-            Ein Schwindel- und Migränetagebuch als installierbare Web-App — ganz ohne Server:
-            Alle Einträge bleiben auf dem eigenen Gerät und lassen sich dort auswerten und
-            drucken. Noch nicht Open Source, aber schon frei nutzbar.
-          </p>
-          <ul class="tags">
-            <li>PWA</li>
-            <li>Offline</li>
-            <li>Tagebuch</li>
-            <li>Auswertung</li>
-          </ul>
-          <p class="project-links">
-            <a href="https://drehbuch.vizsim.de/" target="_blank" rel="noopener noreferrer">App öffnen</a>
-          </p>
         </div>
-      </article>
+      </section>
+
+      <section class="topic" id="rad-osm" aria-labelledby="rad-osm-titel">
+        <h2 id="rad-osm-titel">Rad &amp; OSM</h2>
+        <div class="projects">
+
+          <article class="project is-lead" id="radluecken">
+            <div class="project-media">
+              <img src="assets/projects/radluecken.webp" alt="Vorschau: Radlücken" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Radlücken</h3>
+              <p>
+                Findet Stellen in ganz Deutschland, an denen OpenStreetMap nicht zum Radverkehr
+                passt: Router machen Umwege, Radrouten führen über gesperrte Wege, Radwege fehlen.
+                Daraus werden Aufgaben für MapRoulette, die sich mit Bildern oder Ortskenntnis lösen
+                lassen.
+              </p>
+              <ul class="tags">
+                <li>OSM</li>
+                <li>Radverkehr</li>
+                <li>Routing</li>
+                <li>MapRoulette</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim-lab/radluecken" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim-lab.github.io/radluecken/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="radinfra-history">
+            <div class="project-media">
+              <img src="assets/projects/radinfra-history.webp" alt="Vorschau: radinfra history" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>radinfra history</h3>
+              <p>
+                Radinfrastruktur in Deutschland, wie sie in OpenStreetMap stand: jedes Quartal seit
+                2016 auf einer Zeitleiste, klassifiziert wie bei radinfra.de, mit Zahlen für Länder,
+                Kreise und Gemeinden.
+              </p>
+              <ul class="tags">
+                <li>OSM</li>
+                <li>Radverkehr</li>
+                <li>Zeitverlauf</li>
+                <li>MapLibre</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim-lab/radinfra-history" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim-lab.github.io/radinfra-history/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="radinfra-3d">
+            <div class="project-media">
+              <img src="assets/projects/radinfra-3d.webp" alt="Vorschau: Radinfra-3D" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Radinfra-3D</h3>
+              <p>
+                OSM-Radinfrastruktur als 3D-druckbare Karte: erzeugt ein Bambu-Studio-Projekt
+                (<code>.3mf</code>), in dem jede Führungsform — vom separaten Radweg bis zur
+                Fahrradstraße — schon die richtige Filamentfarbe hat. Läuft komplett im Browser
+                (Pyodide) oder als CLI.
+              </p>
+              <ul class="tags">
+                <li>OSM</li>
+                <li>Radverkehr</li>
+                <li>3D-Druck</li>
+                <li>Python</li>
+                <li>Pyodide</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim/radinfra-3d" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim.de/radinfra-3d/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="nettobreite">
+            <div class="project-media">
+              <img src="assets/projects/nettobreite.webp" alt="Vorschau: Nettobreite" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Nettobreite</h3>
+              <p>
+                Visualisierung der Straßennettobreite aus OSM-Daten zusammen mit dem Cycling Quality
+                Index: Überholbreite für den Radverkehr, faktische Überholverbote und QA für OSM-Tags
+                wie <code>width</code> und <code>parking</code>. PMTiles plus MapLibre.
+              </p>
+              <ul class="tags">
+                <li>OSM</li>
+                <li>MapLibre</li>
+                <li>Radverkehr</li>
+                <li>CQI</li>
+                <li>Nettobreite</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim/nettobreite" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim.de/nettobreite/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="gradients2osm">
+            <div class="project-media">
+              <img src="assets/projects/gradients2osm.webp" alt="Vorschau: gradients2osm" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>gradients2osm</h3>
+              <p>
+                Berechnet Steigungen und Höhenmeter für OpenStreetMap-Wege aus digitalen
+                Höhenmodellen — die Datengrundlage für ein Routing, das Anstiege ernst nimmt.
+                Streaming-Verarbeitung mit pyosmium und rasterio.
+              </p>
+              <ul class="tags">
+                <li>Python</li>
+                <li>rasterio</li>
+                <li>OSM</li>
+                <li>Höhendaten</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim-lab/gradients2osm" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim-lab.github.io/gradients2osm/" target="_blank" rel="noopener noreferrer">Neue Karte (Berlin, Stuttgart)</a>
+                <a href="https://vizsim.de/gradients2osm/viz/" target="_blank" rel="noopener noreferrer">Ältere Karte (sechs Länder)</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="osm-hashtag-analyse">
+            <div class="project-media">
+              <img src="assets/projects/osm-hashtag-analyse.webp" alt="Vorschau: OSM Hashtag-Analyse" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>OSM Hashtag-Analyse</h3>
+              <p>
+                Interaktive Analyse, wie sich OSM-Radinfrastruktur durch Edits mit dem Hashtag
+                <code>#missing-cw_mapillary-signs</code> entwickelt hat — was neu entstand und was nur
+                präzisiert wurde. Gekoppeltes Sankey-Diagramm und MapLibre-Karte; Datenbasis ist die
+                ohsome-planet Full-History.
+              </p>
+              <ul class="tags">
+                <li>OSM</li>
+                <li>Mapillary</li>
+                <li>Radverkehr</li>
+                <li>Changesets</li>
+                <li>ohsome</li>
+                <li>MapLibre</li>
+                <li>Analyse</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim/osm_hashtag_analyse" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim.de/osm_hashtag_analyse/analysen/cw_miss/viz/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="osm-trafficsigns">
+            <div class="project-media">
+              <img src="assets/projects/osm-trafficsigns.webp" alt="Vorschau: OSM Trafficsigns" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>OSM Trafficsigns</h3>
+              <p>
+                Pure-Python-Reimplementierung von SupaplexOSM/traffic_sign_processing: extrahiert
+                Standorte und Richtungen von Verkehrszeichen aus .osm.pbf (pyosmium, GeoPandas) nach
+                GeoParquet — dazu ein MapLibre-Viewer und ein QGIS-Style.
+              </p>
+              <ul class="tags">
+                <li>Python</li>
+                <li>OSM</li>
+                <li>Verkehrszeichen</li>
+                <li>pyosmium</li>
+                <li>MapLibre</li>
+                <li>QGIS</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim/osm_trafficsigns" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim.de/osm_trafficsigns/viz/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="strassennamen">
+            <div class="project-media">
+              <img src="assets/projects/strassennamen.webp" alt="Vorschau: Straßennamen" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Straßennamen</h3>
+              <p>
+                Wie viele Straßen in Berlin heißen „Berliner Straße“, und wie viele sind nach Frauen
+                benannt? Jede benannte Straße auf der Karte, gefärbt nach Häufigkeit, Grundwort,
+                Geschlecht oder Namensgeber, mit Suche und Auswertung je Bezirk.
+              </p>
+              <ul class="tags">
+                <li>OSM</li>
+                <li>Berlin</li>
+                <li>Wikidata</li>
+                <li>MapLibre</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim-lab/strassennamen" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim-lab.github.io/strassennamen/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="topic" id="mapillary" aria-labelledby="mapillary-titel">
+        <h2 id="mapillary-titel">Mapillary</h2>
+        <div class="projects">
+
+          <article class="project is-lead" id="missing-mapillary">
+            <div class="project-media">
+              <img src="assets/projects/missing-mapillary.webp" alt="Vorschau: Missing Mapillary Routing" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Missing Mapillary Router</h3>
+              <p>
+                Ein Router auf GraphHopper-Basis, der gezielt Straßen ohne Mapillary-Abdeckung
+                findet und ansteuert — damit sich Lücken in der Street-Level-Abdeckung
+                systematisch schließen lassen.
+              </p>
+              <ul class="tags">
+                <li>OSM</li>
+                <li>GraphHopper</li>
+                <li>Mapillary</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim/missing_mapillary_gh-routing" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim.de/missing_mapillary_gh-routing/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="mapillary-coverage-analysis">
+            <div class="project-media">
+              <img src="assets/projects/mapillary-coverage-analysis.webp" alt="Vorschau: Mapillary Coverage Analysis" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Mapillary Coverage Analysis</h3>
+              <p>
+                Interaktive Karte zur Mapillary-Abdeckung auf Hauptstraßen in Deutschland: je nach Zoom
+                Bundesländer, Landkreise oder Gemeinden, dazu Segmente mit Pano-, Regulär- oder fehlender
+                Abdeckung sowie erkannte Verkehrszeichen. Python-Preprocessing mit MapLibre-Viewer.
+              </p>
+              <ul class="tags">
+                <li>Mapillary</li>
+                <li>MapLibre</li>
+                <li>OSM</li>
+                <li>Analyse</li>
+                <li>Verkehrszeichen</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim/mapillary_coverage_analysis" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim.de/mapillary_coverage_analysis/viz/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="mapillary-coverage">
+            <div class="project-media">
+              <img src="assets/projects/mapillary-coverage.webp" alt="Vorschau: Mapillary Coverage Pipeline" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Mapillary Coverage</h3>
+              <p>
+                CLI-Pipeline, die deutschlandweit ermittelt, welche Straßen Mapillary-Abdeckung haben
+                (Pano oder Regulär) — mit rollierendem 30-Monats-Cutoff, 10-Meter-Puffer und einer
+                Schwelle von mindestens 60 % Abdeckung.
+              </p>
+              <ul class="tags">
+                <li>Python</li>
+                <li>Mapillary</li>
+                <li>OSM</li>
+                <li>Pipeline</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim/mapillary_coverage" target="_blank" rel="noopener noreferrer">Code</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="mapillary-trafficsigns">
+            <div class="project-media">
+              <img src="assets/projects/mapillary-trafficsigns.webp" alt="Vorschau: Mapillary Trafficsigns" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Mapillary Trafficsigns</h3>
+              <p>
+                Download und Verarbeitung von Verkehrszeichen-Detektionen und Fahrbahnmarkierungen aus
+                Mapillary (Deutschland) — als Grundlage für OSM-Mapping, etwa fehlende Radwege oder
+                Querungen. Wird regelmäßig aktualisiert.
+              </p>
+              <ul class="tags">
+                <li>Python</li>
+                <li>Mapillary</li>
+                <li>Verkehrszeichen</li>
+                <li>OSM</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim/mapillary_trafficsigns" target="_blank" rel="noopener noreferrer">Code</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="mapillary-addon">
+            <div class="project-media">
+              <img src="assets/projects/mapillary-addon.webp" alt="Vorschau: Browser-Erweiterung für Mapillary" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Mapillary Traffic Sign &amp; Image ID Copier</h3>
+              <p>
+                Browser-Erweiterung für alle, die mit Mapillary-Bildern mappen: Ein Klick kopiert
+                die Bild-ID und die erkannten Verkehrszeichen als fertige OSM-Tags.
+              </p>
+              <ul class="tags">
+                <li>Mapillary</li>
+                <li>Verkehrszeichen</li>
+                <li>OSM</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim/mapillary_image_id_copier_addon" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://chromewebstore.google.com/detail/mapillary-traffic-sign-im/eagencdgcmgechomeedlbkhfcihdjhdg" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="pseudo-luftbild">
+            <div class="project-media">
+              <img src="assets/projects/pseudo-luftbild.webp" alt="Vorschau: Pseudo-Luftbild — orthorektifiziertes Fahrbahn-Mosaik" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Pseudo-Luftbild</h3>
+              <p>
+                Verwandelt Mapillary-Straßenbilder in orthorektifizierte „Luftbilder" der Fahrbahn.
+                Aus Structure-from-Motion-Rekonstruktionen entstehen georeferenzierte Mosaike, die
+                Markierungen, Radwege und Beläge genauer als echte Luftbilder zeigen können.
+              </p>
+              <ul class="tags">
+                <li>Python</li>
+                <li>OpenSfM</li>
+                <li>Mapillary</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim/pseudo-luftbild" target="_blank" rel="noopener noreferrer">Code</a>
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="topic" id="routing-matsim" aria-labelledby="routing-matsim-titel">
+        <h2 id="routing-matsim-titel">Routing &amp; MATSim</h2>
+        <div class="projects">
+
+          <article class="project is-lead" id="miso">
+            <div class="project-media">
+              <img src="assets/projects/miso.webp" alt="Vorschau: Miso — Isochronen" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Miso</h3>
+              <p>
+                Web-App zur Berechnung und Darstellung von Isochronen — also Flächen, die in
+                einer bestimmten Zeit erreichbar sind. Straße über GraphHopper, ÖPNV (approximiert)
+                über Transitous, POIs über Overpass; Export als GeoJSON.
+              </p>
+              <ul class="tags">
+                <li>Isochronen</li>
+                <li>MapLibre</li>
+                <li>GraphHopper</li>
+                <li>ÖPNV</li>
+                <li>OSM</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim-lab/miso" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim-lab.github.io/miso/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="routing-bulk">
+            <div class="project-media">
+              <img src="assets/projects/routing-bulk.webp" alt="Vorschau: Bulk-Router" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>Bulk-Router</h3>
+              <p>
+                Routet von vielen — zufällig erzeugten — Startpunkten zu einem Ziel und stellt das
+                Ergebnis aggregiert und farbcodiert dar (viridis/plasma). Anwendungsbeispiel:
+                Schulwegmodellierung, viele Wohnorte zu einer Schule. GraphHopper-API, Export als GeoJSON.
+              </p>
+              <ul class="tags">
+                <li>Routing</li>
+                <li>GraphHopper</li>
+                <li>MapLibre</li>
+                <li>OSM</li>
+                <li>Visualisierung</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim/routing_bulk" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://vizsim.de/routing_bulk/" target="_blank" rel="noopener noreferrer">Live ansehen</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="matsim-changelog">
+            <div class="project-media">
+              <img src="assets/projects/matsim-changelog.webp" alt="Vorschau: Quartalsbericht zu matsim-libs" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>matsim-changelog</h3>
+              <p>
+                Was sich in matsim-libs ändert, je Monat und Quartal zusammengefasst: Neuerungen,
+                was sie betreffen und was die Kompatibilität bricht. Inoffiziell und automatisch
+                erstellt, auf Englisch, als PDF und Markdown.
+              </p>
+              <ul class="tags">
+                <li>MATSim</li>
+                <li>Python</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/vizsim-lab/matsim-changelog" target="_blank" rel="noopener noreferrer">Code und Berichte</a>
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="topic" id="ausserdem" aria-labelledby="ausserdem-titel">
+        <h2 id="ausserdem-titel">Außerdem</h2>
+        <div class="projects">
+
+          <article class="project is-lead" id="drehbuch">
+            <div class="project-media">
+              <img src="assets/projects/drehbuch.webp" alt="Vorschau: drehbuch — Schwindel- und Migränetagebuch" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h3>drehbuch</h3>
+              <p>
+                Ein Schwindel- und Migränetagebuch als installierbare Web-App — ganz ohne Server:
+                Alle Einträge bleiben auf dem eigenen Gerät und lassen sich dort auswerten und
+                drucken. Noch nicht Open Source, aber schon frei nutzbar.
+              </p>
+              <ul class="tags">
+                <li>PWA</li>
+                <li>Offline</li>
+                <li>Tagebuch</li>
+                <li>Auswertung</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://drehbuch.vizsim.de/" target="_blank" rel="noopener noreferrer">App öffnen</a>
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </section>
 
     </main>
 
@@ -759,17 +1231,18 @@
     // Anker-Link je Projekt: kleines Symbol links der Überschrift, Klick setzt den URL-Hash.
     const LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
 
+    const topics = Array.from(document.querySelectorAll(".topic"));
     const projects = Array.from(document.querySelectorAll(".project"));
 
     projects.forEach((article) => {
-      const h2 = article.querySelector("h2");
-      if (!h2 || !article.id) return;
+      const heading = article.querySelector("h3");
+      if (!heading || !article.id) return;
       const anchor = document.createElement("a");
       anchor.className = "anchor";
       anchor.href = "#" + article.id;
       anchor.setAttribute("aria-label", "Direktlink zu diesem Projekt");
       anchor.innerHTML = LINK_ICON;
-      h2.prepend(anchor);
+      heading.prepend(anchor);
       anchor.addEventListener("click", (e) => {
         e.preventDefault();
         history.replaceState(null, "", "#" + article.id);
@@ -801,7 +1274,7 @@
     });
 
     // Filterleiste vor die Projektliste setzen
-    const main = document.querySelector(".projects");
+    const main = document.querySelector("main");
     const bar = document.createElement("div");
     bar.className = "filterbar";
     bar.hidden = true;
@@ -816,15 +1289,21 @@
     function applyFilter(tag, updateHash = true) {
       active = tag;
       let visible = 0;
-      let firstVisible = null;
-      projects.forEach((article) => {
-        const show = !tag || tagsOf.get(article).has(tag);
-        article.hidden = !show;
-        if (show) { visible++; if (!firstVisible) firstVisible = article; }
-      });
+      topics.forEach((topic) => {
+        let firstVisible = null;
+        topic.querySelectorAll(".project").forEach((article) => {
+          const show = !tag || tagsOf.get(article).has(tag);
+          article.hidden = !show;
+          article.classList.remove("is-first-visible");
+          if (show) { visible++; if (!firstVisible) firstVisible = article; }
+        });
+        if (firstVisible) firstVisible.classList.add("is-first-visible");
 
-      projects.forEach((a) => a.classList.remove("is-first-visible"));
-      if (firstVisible) firstVisible.classList.add("is-first-visible");
+        // Themen ohne Treffer verschwinden, auch aus den Sprungmarken
+        topic.hidden = !firstVisible;
+        const link = document.querySelector('.topics a[href="#' + topic.id + '"]');
+        if (link) link.hidden = !firstVisible;
+      });
 
       document.querySelectorAll(".tags li").forEach((li) => {
         const on = tag && li.dataset.tag === tag;
@@ -844,6 +1323,9 @@
       if (updateHash) {
         if (tag) history.replaceState(null, "", "#tag=" + encodeURIComponent(tag));
         else history.replaceState(null, "", location.pathname);
+
+        // Die Leiste mit dem Ergebnis steht oben; von weiter unten dorthin springen
+        if (tag && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start" });
       }
     }
 
